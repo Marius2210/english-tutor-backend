@@ -77,7 +77,7 @@ Esta separación facilita cambiar la base de datos, sustituir el proveedor de IA
 - Una cuenta y una API key de Groq.
 - Las tablas `Users`, `Conversations` y `Messages` creadas en la base de datos configurada.
 
-El repositorio contiene la lógica de acceso a datos, pero no incluye migraciones ni un script de creación del esquema SQL.
+El archivo `schema.sql` crea la base de datos y las tablas necesarias para una instalación nueva.
 
 ## Instalación
 
@@ -101,7 +101,9 @@ El repositorio contiene la lógica de acceso a datos, pero no incluye migracione
 
 4. Completa `.env` con tus credenciales de Groq, JWT y SQL Server.
 
-5. Inicia el servidor:
+5. Ejecuta `schema.sql` en SQL Server Management Studio o Azure Data Studio con un usuario que pueda crear bases de datos y tablas. El script crea `EnglishTutor` si no existe; si usas otro nombre en `DB_NAME`, cambia ambas referencias a `EnglishTutor` en el script antes de ejecutarlo. Las tablas deben no existir todavía.
+
+6. Inicia el servidor:
 
    ```bash
    node server.js
